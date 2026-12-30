@@ -20,9 +20,9 @@
   },
   {
     "title": "RTL & Physical Design Learning",
-    "role": "Learning portfolio",
-    "desc": "RTL design, Verilog practice, FPGA projects, synthesis, STA and physical design learning.",
-    "date": "2026-10",
+    "role": "Learning portfolio · in progress",
+    "desc": "Ongoing self-study: Verilog and FPGA practice now, with synthesis, STA and physical design planned next.",
+    "start": "2026-10",
     "github": "https://github.com/HungVulkan/rtl-pd-learning",
     "tags": ["Verilog", "FPGA", "Synthesis", "STA"]
   }
