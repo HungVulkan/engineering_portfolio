@@ -158,18 +158,6 @@
   }
 
   /* ---------- theme + mobile menu ---------- */
-  function setTheme(t) {
-    document.documentElement.dataset.theme = t;
-    $("#hl-theme").href = `https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/${t === "dark" ? "github-dark" : "github"}.min.css`;
-  }
-  let saved = null;
-  try { saved = localStorage.getItem("hub:theme"); } catch {}
-  setTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-  $("#theme").onclick = () => {
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    try { localStorage.setItem("hub:theme", next); } catch {}
-  };
   $("#menu").onclick = (e) => e.target.setAttribute("aria-expanded", $("#side").classList.toggle("open"));
 
   /* ---------- start ---------- */

@@ -1,9 +1,4 @@
 /* reuses tokens from ../assets/style.css, adds dark theme + drive layout */
-:root[data-theme="dark"] {
-  --bg: #0f1a14; --paper: #16241c; --ink: #e4eadf; --muted: #93a79a;
-  --line: #2b4035; --pcb: #3f9c68; --pcb-dark: #a9d8bd; --copper: #e0954f;
-  color-scheme: dark;
-}
 .nav { align-items: center; }
 .layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 32px; width: min(1240px, 100% - 32px); margin: 0 auto; }
 aside { position: sticky; top: 62px; align-self: start; max-height: calc(100vh - 62px); overflow: auto; padding: 20px 0; }

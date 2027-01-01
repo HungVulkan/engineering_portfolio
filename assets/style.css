@@ -287,3 +287,15 @@ button.btn:not(.ghost):hover { background: var(--pcb-dark); }
   font-family: var(--mono); font-size: .8rem; color: var(--muted); background: rgba(251, 248, 240, .6);
 }
 .blog-card .media { text-decoration: none; }
+
+/* ---------- Dark theme ---------- */
+:root[data-theme="dark"] {
+  --bg: #0f1a14; --paper: #16241c; --ink: #e4eadf; --muted: #93a79a;
+  --line: #2b4035; --pcb: #3f9c68; --pcb-dark: #a9d8bd; --copper: #e0954f;
+  color-scheme: dark;
+}
+.nav { align-items: center; }
+[data-theme="dark"] :is(.lead, .panel p, .card p, .edu-body p, .post-body p) { color: var(--ink); }
+[data-theme="dark"] :is(.media, .post-fig img) { background: var(--line); }
+[data-theme="dark"] .edu-logo { background: #fff; border-radius: 10px; padding: 6px; }
+[data-theme="dark"] button.btn:not(.ghost):hover { background: #2f7a50; }
