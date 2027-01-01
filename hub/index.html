@@ -3,177 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vũ Quốc Hùng · Electronics & Communication Engineering</title>
-  <meta name="description" content="Vũ Quốc Hùng — 3rd-year Electronics and Communication Engineering student at VNU-HCMUS, focusing on physical design and looking for an internship in physical design.">
-  <meta name="theme-color" content="#f2ecdd">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <title>Knowledge Hub · Vũ Quốc Hùng</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+  <link rel="stylesheet" id="hl-theme" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="hub.css">
 </head>
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="index.html"><img class="brand-logo" src="assets/favicon.png" alt="" width="28" height="28"><span><b>VQH</b><i>_</i>portfolio</span></a>
+      <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/favicon.png" alt="" width="28" height="28"><span><b>VQH</b><i>_</i>hub</span></a>
       <nav class="nav">
-        <a href="index.html" aria-current="page">General</a>
-        <a href="certificates.html">Certificates</a>
-        <a href="projects.html">Projects</a>
-        <a href="blog.html">Blog</a>
+        <a href="../index.html">Portfolio</a>
+        <a href="../projects.html">Projects</a>
+        <button id="theme" class="btn" type="button">Theme</button>
       </nav>
     </div>
   </header>
 
-  <main class="wrap">
-    <!-- ================= HERO ================= -->
-    <div class="hero">
-      <div>
-        <p class="eyebrow">// ECE · VNU-HCMUS · FETEL</p>
-        <div class="name-row">
-          <img class="avatar" src="assets/logo.png" alt="Logo of Vũ Quốc Hùng" width="112" height="112">
-          <h1>Vũ Quốc Hùng</h1>
-        </div>
-        <p class="lead">
-          3rd-year student in <strong>Electronics and Communication Engineering</strong> at VNU-HCMUS.
-          I'm focusing on <strong>physical design</strong>, taking digital designs from RTL through synthesis,
-          place &amp; route and timing closure, and I'm looking for an <strong>internship in physical design</strong>.
-        </p>
-        <p class="status"><span class="dot"></span>Open to physical design internships</p>
-
-        <!-- 5 contact buttons -->
-        <div class="contacts">
-          <a class="contact" href="https://www.facebook.com/vqhhcmus" target="_blank" rel="noopener">
-            <span class="pin">fb</span><div><small>Facebook</small><span class="v">vqhhcmus</span></div>
-          </a>
-          <a class="contact" href="mailto:vqhung2309@outlook.com">
-            <span class="pin">@</span><div><small>Outlook</small><span class="v">vqhung2309@outlook.com</span></div>
-          </a>
-          <a class="contact" href="https://github.com/HungVulkan" target="_blank" rel="noopener">
-            <span class="pin">gh</span><div><small>GitHub</small><span class="v">HungVulkan</span></div>
-          </a>
-          <a class="contact" href="https://www.linkedin.com/in/quochungvu2309/" target="_blank" rel="noopener">
-            <span class="pin">in</span><div><small>LinkedIn</small><span class="v">quochungvu2309</span></div>
-          </a>
-          <a class="contact" href="tel:+84969204763">
-            <span class="pin">☎</span><div><small>Phone</small><span class="v">0969 204 763</span></div>
-          </a>
-        </div>
+  <div class="layout">
+    <aside>
+      <button id="menu" class="btn" type="button" aria-expanded="false">Files</button>
+      <div id="side">
+        <input id="q" class="search" type="search" placeholder="Filter files…" aria-label="Filter files">
+        <nav id="tree" aria-label="File tree">Loading…</nav>
       </div>
+    </aside>
+    <main>
+      <div id="crumbs"></div>
+      <article id="view" class="doc"></article>
+    </main>
+  </div>
 
-      <!-- decorative IC chip -->
-      <svg class="chip-art" viewBox="0 0 320 320" role="img" aria-label="Illustration of an integrated circuit chip">
-        <g stroke="#b5651d" stroke-width="6" stroke-linecap="round">
-          <path d="M96 70V24M130 70V24M164 70V24M198 70V24M232 70V24"/>
-          <path d="M96 250v46M130 250v46M164 250v46M198 250v46M232 250v46"/>
-          <path d="M70 96H24M70 130H24M70 164H24M70 198H24M70 232H24"/>
-          <path d="M250 96h46M250 130h46M250 164h46M250 198h46M250 232h46"/>
-        </g>
-        <rect x="66" y="66" width="188" height="188" rx="16" fill="#143f27"/>
-        <rect x="74" y="74" width="172" height="172" rx="11" fill="none" stroke="#f3ecd8" stroke-opacity=".25"/>
-        <circle cx="94" cy="94" r="7" fill="#f3ecd8" fill-opacity=".55"/>
-        <g font-family="IBM Plex Mono, monospace" fill="#f3ecd8" text-anchor="middle">
-          <text x="160" y="164" font-size="30" font-weight="600">VQH</text>
-          <text x="160" y="192" font-size="13" fill-opacity=".75">ECE · HCMUS</text>
-        </g>
-      </svg>
-    </div>
-
-    <!-- ================= ABOUT ================= -->
-    <section id="about">
-      <div class="sec-head"><h2>What I work with</h2></div>
-      <div class="cols">
-        <div class="panel">
-          <h3>Focus</h3>
-          <div class="tags">
-            <span class="tag">Physical Design</span><span class="tag">Digital IC Design</span>
-            <span class="tag">RTL Design</span><span class="tag">Static Timing Analysis</span>
-          </div>
-        </div>
-        <div class="panel">
-          <h3>Design flow</h3>
-          <div class="tags">
-            <span class="tag">Synthesis</span><span class="tag">Floorplanning</span><span class="tag">Placement</span>
-            <span class="tag">CTS</span><span class="tag">Routing</span><span class="tag">Timing closure</span>
-          </div>
-        </div>
-        <div class="panel">
-          <h3>Tools</h3>
-          <div class="tags">
-            <span class="tag">Cadence Innovus</span><span class="tag">OpenLane 2</span>
-            <span class="tag">Intel Quartus Prime</span><span class="tag">Gowin EDA</span>
-            <span class="tag">Icarus Verilog</span><span class="tag">GTKWave</span>
-          </div>
-        </div>
-        <div class="panel">
-          <h3>Also learning</h3>
-          <div class="tags">
-            <span class="tag">RTOS</span><span class="tag">TinyML</span><span class="tag">Edge AI</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= EDUCATION ================= -->
-    <section id="education">
-      <div class="sec-head"><h2>Education</h2></div>
-      <div class="edu-list">
-        <article class="edu">
-          <div class="edu-logo"><img src="assets/schools/hcmus.png" alt="VNUHCM - University of Science logo" loading="lazy"></div>
-          <div class="edu-body">
-            <h3>VNUHCM - University of Science</h3>
-            <p>Bachelor of Science, Electronics and Communications Engineering</p>
-            <span class="date">Sep 2024 – 2028</span>
-          </div>
-        </article>
-        <article class="edu">
-          <div class="edu-logo"><img src="assets/schools/lhp.png" alt="Le Hong Phong High School for the Gifted logo" loading="lazy"></div>
-          <div class="edu-body">
-            <h3>Le Hong Phong High School for the Gifted, HCMC, Vietnam</h3>
-            <p>Specialized Math Class</p>
-            <span class="date">Sep 2021 – May 2024</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ================= CERTIFICATES (latest) ================= -->
-    <section id="certificates">
-      <div class="sec-head">
-        <h2>Latest certificates &amp; courses</h2>
-        <a class="more" href="certificates.html">View all <span data-stat="certificate">0</span> →</a>
-      </div>
-      <div class="grid" data-kind="certificate" data-limit="6"></div>
-    </section>
-
-    <!-- ================= PROJECTS (latest) ================= -->
-    <section id="projects">
-      <div class="sec-head">
-        <h2>Projects</h2>
-        <a class="more" href="projects.html">View all <span data-stat="project">0</span> →</a>
-      </div>
-      <div class="grid" data-kind="project" data-limit="4"></div>
-    </section>
-
-    <!-- ================= BLOG (latest) ================= -->
-    <section id="blog">
-      <div class="sec-head">
-        <h2>Latest posts</h2>
-        <a class="more" href="blog.html">View all <span data-stat="blog">0</span> →</a>
-      </div>
-      <div class="grid" data-kind="blog" data-limit="3"></div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <span class="mono">© 2026 Vũ Quốc Hùng · ECE @ VNU-HCMUS</span>
-      <span><a href="https://github.com/HungVulkan" target="_blank" rel="noopener">GitHub</a> ·
-        <a href="https://www.linkedin.com/in/quochungvu2309/" target="_blank" rel="noopener">LinkedIn</a> ·
-        <a href="mailto:vqhung2309@outlook.com">Email</a></span>
-    </div>
-  </footer>
-
-  <script src="assets/app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.6/purify.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/verilog.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/tcl.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/matlab.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+  <script src="hub.js"></script>
 </body>
 </html>
