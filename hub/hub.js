@@ -145,9 +145,15 @@
     );
 
     if (bilingual) {
-      const btn = el("button", { className: "btn", type: "button", textContent: lang === "vi" ? "English" : "Tiếng Việt" });
-      btn.onclick = () => { setLang(lang === "vi" ? "en" : "vi"); show(); };
-      $("#crumbs").lastChild.before(btn);
+      // both buttons stay visible, the selected one is filled
+      const box = el("span");
+      [["en", "English"], ["vi", "Tiếng Việt"]].forEach(([code, label]) => {
+        const btn = el("button", { className: lang === code ? "btn" : "btn ghost", type: "button", textContent: label });
+        btn.setAttribute("aria-pressed", lang === code);
+        btn.onclick = () => { setLang(code); show(); };
+        box.append(btn, " ");
+      });
+      $("#crumbs").lastChild.before(box);
     }
 
     if (!TEXT.test(path)) {
