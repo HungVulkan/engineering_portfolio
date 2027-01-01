@@ -1,0 +1,38 @@
+/* reuses tokens from ../assets/style.css, adds dark theme + drive layout */
+:root[data-theme="dark"] {
+  --bg: #0f1a14; --paper: #16241c; --ink: #e4eadf; --muted: #93a79a;
+  --line: #2b4035; --pcb: #3f9c68; --pcb-dark: #a9d8bd; --copper: #e0954f;
+  color-scheme: dark;
+}
+.nav { align-items: center; }
+.layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 32px; width: min(1240px, 100% - 32px); margin: 0 auto; }
+aside { position: sticky; top: 62px; align-self: start; max-height: calc(100vh - 62px); overflow: auto; padding: 20px 0; }
+#menu { display: none; }
+#q { width: 100%; margin-bottom: 12px; }
+
+#tree { font: .82rem/1.9 var(--mono); }
+#tree summary { cursor: pointer; font-weight: 600; }
+#tree details > :not(summary) { margin-left: 14px; }
+#tree a { display: block; text-decoration: none; padding: 0 8px; border-radius: 6px; overflow-wrap: anywhere; }
+#tree a:hover { background: color-mix(in srgb, var(--pcb) 14%, transparent); }
+#tree a[aria-current] { background: var(--pcb); color: #fff; }
+
+main { padding: 24px 0 60px; }
+#crumbs { font: .78rem var(--mono); color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.doc { max-width: 78ch; line-height: 1.75; }
+.doc h1 { font-size: 2rem; }
+.doc h2 { margin-top: 2em; border-bottom: 1px solid var(--line); }
+.doc table { display: block; overflow-x: auto; border-collapse: collapse; }
+.doc th, .doc td { border: 1px solid var(--line); padding: 6px 12px; text-align: left; }
+.doc code { font-family: var(--mono); font-size: .86em; }
+.doc pre { position: relative; }
+.doc pre code { display: block; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+.doc .copy { position: absolute; top: 6px; right: 6px; background: var(--paper); }
+
+@media (max-width: 800px) {
+  .layout { display: block; }
+  aside { position: static; max-height: none; padding-bottom: 0; }
+  #menu { display: inline-block; margin-bottom: 10px; }
+  #side { display: none; }
+  #side.open { display: block; }
+}
