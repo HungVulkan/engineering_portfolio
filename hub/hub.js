@@ -16,6 +16,14 @@
   const encodePath = (p) => p.split("/").map(encodeURIComponent).join("/");
   const rawUrl = (src, path) => `https://raw.githubusercontent.com/${src.repo}/HEAD/${encodePath(path)}`;
   const route = (src, path) => `#${src.id}/${encodePath(path)}`;
+  const VI = /\.vi\.md$/i;
+  const known = {}; // source id -> Set of all paths
+  let lang = "en";
+  try { lang = localStorage.getItem("hub:lang") || "en"; } catch {}
+  const setLang = (v) => {
+    lang = v;
+    try { localStorage.setItem("hub:lang", v); } catch {}
+  };
 
   hljs.registerAliases(["systemverilog"], { languageName: "verilog" });
 
@@ -51,7 +59,9 @@
       dirOf(cut < 0 ? "" : path.slice(0, cut)).append(box);
       return (dirs[path] = box);
     };
-    files.forEach((path) => {
+    const all = (known[src.id] = new Set(files));
+    // hide x.vi.md when x.md exists
+    files.filter((p) => !(VI.test(p) && all.has(p.replace(VI, ".md")))).forEach((path) => {
       const cut = path.lastIndexOf("/");
       const a = el("a", { href: route(src, path), textContent: path.slice(cut + 1) });
       a.dataset.path = path.toLowerCase();
@@ -112,11 +122,19 @@
     const ticket = ++current;
     const [id, ...rest] = location.hash.slice(1).split("/");
     const src = SOURCES.find((s) => s.id === id) || SOURCES[0];
-    const path = rest.length ? decodeURIComponent(rest.join("/")) : "README.md";
+    let path = rest.length ? decodeURIComponent(rest.join("/")) : "README.md";
+    const all = known[src.id] || new Set();
+    const main = path.replace(VI, ".md");
+    const vi = main.replace(/\.md$/i, ".vi.md");
+    const bilingual = main !== vi && all.has(main) && all.has(vi);
+    if (bilingual) {
+      if (VI.test(path)) { setLang("vi"); history.replaceState(null, "", route(src, main)); }
+      path = lang === "vi" ? vi : main;
+    }
     const view = $("#view");
 
     document.querySelectorAll("#tree a").forEach((a) => {
-      const active = a.getAttribute("href") === route(src, path);
+      const active = a.getAttribute("href") === route(src, bilingual ? main : path);
       a.toggleAttribute("aria-current", active);
       for (let d = a.closest("details"); active && d; d = d.parentElement.closest("details")) d.open = true;
     });
@@ -125,6 +143,12 @@
       el("span", { textContent: path }),
       el("a", { href: `https://github.com/${src.repo}/blob/HEAD/${encodePath(path)}`, textContent: "View on GitHub", target: "_blank", rel: "noopener" })
     );
+
+    if (bilingual) {
+      const btn = el("button", { className: "btn", type: "button", textContent: lang === "vi" ? "English" : "Tiếng Việt" });
+      btn.onclick = () => { setLang(lang === "vi" ? "en" : "vi"); show(); };
+      $("#crumbs").lastChild.before(btn);
+    }
 
     if (!TEXT.test(path)) {
       view.replaceChildren(el("a", { className: "btn", href: rawUrl(src, path), textContent: "Open file", target: "_blank" }));
@@ -139,7 +163,7 @@
 
       const ext = path.split(".").pop().toLowerCase();
       if (ext === "md") {
-        view.innerHTML = renderMarkdown(text);
+        view.innerHTML = renderMarkdown(text.replace(/^(?=.*English)(?=.*Tiếng Việt).*\n/, ""));
         fixLinks(view, src, path);
       } else {
         const code = el("code", { className: "language-" + (LANG[ext] || "plaintext"), textContent: text });
@@ -157,7 +181,7 @@
     }
   }
 
-  /* ---------- theme + mobile menu ---------- */
+  /* ---------- mobile menu (theme lives in ../assets/theme.js) ---------- */
   $("#menu").onclick = (e) => e.target.setAttribute("aria-expanded", $("#side").classList.toggle("open"));
 
   /* ---------- start ---------- */
